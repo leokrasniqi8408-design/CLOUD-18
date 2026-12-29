@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLOUD 18 – Deine Wolke. Dein Geschmack.</title>
+  <style>
+    :root {
+      --bg-dark: #161d22;
+      --bg-card-dark: #1e272e;
+      --bg-light: #f4f5f6;
+      --accent: #4fe3c1;
+      --accent-dark: #2eb89a;
+      --orange: #f59e0b;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #1e293b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(22, 29, 34, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(79, 227, 193, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .btn-watchlist {
+      background: var(--accent-dark);
+      color: #0b1917;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-watchlist:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      padding: 60px 24px;
+      background:
+        linear-gradient(90deg, rgba(18, 24, 29, 0.95) 0%, rgba(18, 24, 29, 0.78) 55%, rgba(18, 24, 29, 0.55) 100%),
+        radial-gradient(circle at 75% 45%, rgba(79, 227, 193, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.18), transparent 45%),
+        #12181d;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.08;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1917;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-light);
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .section-light {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 72px 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .tab-btn {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img {
+      position: relative;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: #fff;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .product-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: var(--text-dark);
+    }
+
+    .product-flavor {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+
+    .btn-add {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-dark);
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      padding: 72px 24px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .step-card {
+      background: var(--bg-card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-icon {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(79, 227, 193, 0.14);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .step-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .watchlist-box {
+      background: var(--bg-card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-top: 20px;
+    }
+
+    .watchlist-empty {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .watchlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+    }
+
+    .watchlist-item-info small {
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .watchlist-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .watchlist-total span:last-child {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">☁</div>
+      <span>CLOUD 18</span>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-watchlist" onclick="document.getElementById('merkliste').scrollIntoView()">
+        🛍 Merkliste (<span id="nav-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Vormerken · Lieferung nach Hause · Zahlung bei Übergabe
+      </div>
+      <h1>Deine Wolke.<br><span>Dein Geschmack.</span></h1>
+      <p>
+        Stöbere durch Einweg-Vapes, Pods und Liquids, merke dir deine Favoriten vor und lass sie dir nach Hause bringen – bezahlt wird erst bei der Übergabe, bar oder mit Karte.
+      </p>
+      <div class="hero-buttons">
+        <a href="#sortiment" class="btn-primary">Sortiment ansehen</a>
+        <a href="#ablauf" class="btn-secondary">So funktioniert's</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sortiment" class="section-light">
+    <div class="container">
+      <div class="eyebrow">Sortiment</div>
+      <h2 class="section-title">Frisch eingetroffen</h2>
+
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="tab-btn active" data-cat="Alle">Alle</button>
+        <button class="tab-btn" data-cat="Einweg">Einweg</button>
+        <button class="tab-btn" data-cat="Pod-Systeme">Pod-Systeme</button>
+        <button class="tab-btn" data-cat="Liquids">Liquids</button>
+        <button class="tab-btn" data-cat="Zubehör">Zubehör</button>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </section>
+
+  <section id="ablauf" class="section-dark">
+    <div class="container">
+      <div class="eyebrow" style="color: var(--accent);">Zahlung bei Übergabe</div>
+      <h2 class="section-title">In drei Schritten zur Wolke</h2>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">🔍</div>
+          <div>
+            <div class="step-label">Schritt 1</div>
+            <h3>Aussuchen</h3>
+            <p>Stöbere im Sortiment und tippe auf + bei allem, was du willst.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">⭐</div>
+          <div>
+            <div class="step-label">Schritt 2</div>
+            <h3>Vormerken</h3>
+            <p>Deine Merkliste zeigt dir, was du abholen möchtest – inklusive Gesamtpreis.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">🛵</div>
+          <div>
+            <div class="step-label">Schritt 3</div>
+            <h3>Lieferung & Zahlung</h3>
+            <p>Wir bringen die Sachen zu dir nach Hause. Bezahlt wird erst bei der Übergabe, bar oder mit Karte.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="merkliste" style="margin-top: 64px;">
+        <h2 class="section-title" style="margin-bottom: 12px;">Deine Merkliste</h2>
+        <div class="watchlist-box">
+          <div id="watchlist-content">
+            <div class="watchlist-empty">Noch nichts vorgemerkt. Tippe oben auf + um Produkte hinzuzufügen.</div>
+          </div>
+          <div class="watchlist-total" id="watchlist-total-row" style="display: none;">
+            <span>Gesamtpreis (Zahlung bei Übergabe)</span>
+            <span id="watchlist-total">CHF 0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 CLOUD 18 · Abgabe nur an Erwachsene gemäß geltendem Gesetz.
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Frost Mango 600", category: "Einweg", flavor: "Mango · Ice", price: 9.90, badge: "Bestseller", bg: "linear-gradient(135deg, #2b2d38, #1c1e26)", emoji: "🥭" },
+      { id: 2, name: "Razz Cloud", category: "Pod-Systeme", flavor: "Blaubeere · Himbeere", price: 12.90, badge: "Neu", bg: "linear-gradient(135deg, #e2e8f0, #cbd5e1)", emoji: "🫐" },
+      { id: 3, name: "Mint Breeze", category: "Liquids", flavor: "Frische Minze · Menthol", price: 8.50, badge: "", bg: "linear-gradient(135deg, #0f766e, #115e59)", emoji: "🌿" },
+      { id: 4, name: "USB-C Fast Cable", category: "Zubehör", flavor: "1m Ladekabel · Schwarz", price: 6.90, badge: "", bg: "linear-gradient(135deg, #334155, #1e293b)", emoji: "🔌" }
+    ];
+
+    let currentCategory = "Alle";
+    const watchlist = {};
+
+    const grid = document.getElementById("product-grid");
+    const navCount = document.getElementById("nav-count");
+    const watchlistContent = document.getElementById("watchlist-content");
+    const totalRow = document.getElementById("watchlist-total-row");
+    const totalEl = document.getElementById("watchlist-total");
+
+    function renderProducts() {
+      const filtered = currentCategory === "Alle"
+        ? products
+        : products.filter(p => p.category === currentCategory);
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div class="product-img" style="background: ${p.bg};">
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+            <span>${p.emoji}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-flavor">${p.flavor}</div>
+            <div class="product-footer">
+              <span class="price">CHF ${p.price.toFixed(2)}</span>
+              <button class="btn-add" onclick="addToWatchlist(${p.id})" title="Zur Merkliste hinzufügen">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToWatchlist(id) {
+      watchlist[id] = (watchlist[id] || 0) + 1;
+      renderWatchlist();
+    }
+
+    function changeQty(id, delta) {
+      if (!watchlist[id]) return;
+      watchlist[id] += delta;
+      if (watchlist[id] <= 0) delete watchlist[id];
+      renderWatchlist();
+    }
+
+    function renderWatchlist() {
+      const ids = Object.keys(watchlist);
+      let count = 0;
+      let total = 0;
+
+      if (ids.length === 0) {
+        navCount.textContent = "0";
+        watchlistContent.innerHTML = `<div class="watchlist-empty">Noch nichts vorgemerkt. Tippe oben auf + um Produkte hinzuzufügen.</div>`;
+        totalRow.style.display = "none";
+        return;
+      }
+
+      watchlistContent.innerHTML = ids.map(id => {
+        const p = products.find(item => item.id === Number(id));
+        const qty = watchlist[id];
+        count += qty;
+        total += p.price * qty;
+
+        return `
+          <div class="watchlist-item">
+            <div class="watchlist-item-info">
+              <strong>${p.name}</strong><br>
+              <small>${p.flavor} · CHF ${p.price.toFixed(2)} / Stk.</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      navCount.textContent = count;
+      totalEl.textContent = `CHF ${total.toFixed(2)}`;
+      totalRow.style.display = "flex";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
